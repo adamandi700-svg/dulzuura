@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Good Night ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&display=swap');
+
+body{
+margin:0;
+height:100vh;
+overflow:hidden;
+font-family:'Playfair Display',serif;
+background:radial-gradient(circle at bottom,#0a0830,#02020f);
+color:white;
+}
+
+/* 🌌 SKY */
+#sky{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+z-index:0;
+overflow:hidden;
+}
+
+.starfield{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+opacity:0.8;
+animation:drift linear infinite;
+box-shadow:0 0 6px white;
+}
+
+@keyframes drift{
+from{transform:translateY(0);}
+to{transform:translateY(100vh);}
+}
+
+/* 🎬 INTRO */
+#intro{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:10;
+background:rgba(0,0,20,0.6);
+}
+
+#enterBtn{
+margin-top:20px;
+padding:14px 28px;
+border:none;
+border-radius:50px;
+background:linear-gradient(135deg,#4da3ff,#b56bff);
+color:white;
+cursor:pointer;
+}
+
+/* 🌙 MAIN */
+#main{
+display:none;
+height:100vh;
+justify-content:center;
+align-items:center;
+position:relative;
+z-index:2;
+}
+
+/* 💖 CARD */
+.card{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(12px);
+padding:40px;
+border-radius:25px;
+text-align:center;
+max-width:520px;
+}
+
+/* 🔐 INPUT */
+input{
+padding:12px;
+border-radius:10px;
+border:none;
+text-align:center;
+}
+
+button{
+background:linear-gradient(135deg,#4da3ff,#b56bff);
+border:none;
+padding:14px 28px;
+border-radius:50px;
+color:white;
+cursor:pointer;
+}
+
+/* 💖 ACCESS TEXT */
+.access{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:2.3em;
+color:#7ec8ff;
+opacity:0;
+text-shadow:0 0 10px #4da3ff,0 0 30px #b56bff;
+pointer-events:none;
+}
+
+.access.show{
+animation:floatText 2.5s ease forwards;
+}
+
+@keyframes floatText{
+0%{opacity:0;transform:translate(-50%,-50%) scale(0.8);}
+30%{opacity:1;}
+100%{opacity:0;transform:translate(-50%,-80%) scale(1.1);}
+}
+
+/* ✨ SPARKLES */
+.sparkle{
+position:fixed;
+width:6px;
+height:6px;
+background:white;
+border-radius:50%;
+box-shadow:0 0 10px white,0 0 20px #7ec8ff;
+animation:spark 1.5s forwards;
+pointer-events:none;
+}
+
+@keyframes spark{
+0%{opacity:0;transform:scale(0.5);}
+20%{opacity:1;}
+100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.2);}
+}
+
+/* 🌈 GALAXY TEXT */
+#typedText, h2, h3, p{
+background:linear-gradient(90deg,#4da3ff,#b56bff,#ff5ccf,#4da3ff);
+background-size:300% 300%;
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:galaxyShift 8s ease infinite;
+text-shadow:0 0 12px rgba(77,163,255,0.25);
+}
+
+@keyframes galaxyShift{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* 💌 MESSAGE */
+#message{
+display:none;
+margin-top:20px;
+animation:fadeIn 1s;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🌌 SKY -->
+<div id="sky"></div>
+
+<!-- 🎬 INTRO -->
+<div id="intro">
+<h1>Good Night 🌙</h1>
+<button id="enterBtn" onclick="enterSite()">Enter</button>
+</div>
+
+<!-- 🌙 MAIN -->
+<div id="main">
+
+<audio id="bgmusic" src="music.mp3"></audio>
+<audio id="heartbeat" src="heartbeat.mp3"></audio>
+<audio id="typesound" src="type.mp3"></audio>
+
+<div class="card">
+
+<div class="access" id="access">Ohhhh u made it ❤️</div>
+
+<h2>For Kholoudty ❤️</h2>
+
+<p>Enter password</p>
+<input type="password" id="password">
+
+<br><br>
+
+<button onclick="checkPassword()">Unlock ❤️</button>
+
+<div id="message">
+<h3>Good Night ❤️</h3>
+<p id="typedText"></p>
+</div>
+
+</div>
+</div>
+
+<script>
+
+const correctPassword="ayayay";
+
+/* 💌 MESSAGE */
+const text=`Sleep well ❤️
+
+I know today wasn’t always perfect, but you made it through everything.
+
+I just want you to rest now… really rest.
+
+No overthinking. No stress. No heavy thoughts.
+
+Just peace.
+
+You are important to me in a way I can’t fully explain.
+
+And tomorrow… I hope your day feels lighter, softer, and kinder to you.`;
+
+let i=0;
+let sparkleLoop;
+
+/* 🌌 SKY GENERATION */
+function createSky(){
+const sky=document.getElementById("sky");
+
+for(let i=0;i<120;i++){
+const s=document.createElement("div");
+s.className="starfield";
+
+s.style.left=Math.random()*100+"%";
+s.style.top=Math.random()*100+"%";
+
+s.style.animationDuration=(5+Math.random()*15)+"s";
+s.style.opacity=Math.random();
+
+sky.appendChild(s);
+}
+}
+createSky();
+
+/* 🎬 INTRO */
+function enterSite(){
+document.getElementById("intro").style.display="none";
+document.getElementById("main").style.display="flex";
+}
+
+/* ✍️ TYPING */
+function typeWriter(){
+const el=document.getElementById("typedText");
+const sound=document.getElementById("typesound");
+
+if(i<text.length){
+
+const char=text.charAt(i);
+el.innerHTML+=char;
+
+/* 🔊 sound */
+if(char!==" "&&char!=="\n"){
+sound.currentTime=0;
+sound.playbackRate=0.9+Math.random()*0.2;
+sound.volume=0.25;
+sound.play();
+}
+
+/* ⏱ emotion speed */
+let speed=30;
+if(char==="."||char==="…") speed=220;
+if(char==="\n") speed=500;
+
+i++;
+setTimeout(typeWriter,speed);
+}
+}
+
+/* ✨ FOLLOW SPARKLES */
+function startSparkles(){
+sparkleLoop=setInterval(()=>{
+const access=document.getElementById("access");
+const r=access.getBoundingClientRect();
+
+const s=document.createElement("div");
+s.className="sparkle";
+
+s.style.left=r.left+r.width/2+"px";
+s.style.top=r.top+r.height/2+"px";
+
+s.style.setProperty("--x",(Math.random()-0.5)*120+"px");
+s.style.setProperty("--y",-Math.random()*120+"px");
+
+document.body.appendChild(s);
+setTimeout(()=>s.remove(),1500);
+},80);
+}
+
+function stopSparkles(){
+clearInterval(sparkleLoop);
+}
+
+/* 🔐 LOGIN */
+function checkPassword(){
+
+if(document.getElementById("password").value===correctPassword){
+
+const access=document.getElementById("access");
+access.classList.add("show");
+
+startSparkles();
+
+/* 💓 heartbeat */
+const beat=document.getElementById("heartbeat");
+beat.volume=0.6;
+beat.play();
+setTimeout(()=>beat.pause(),2500);
+
+/* 🌙 reveal */
+setTimeout(()=>{
+stopSparkles();
+access.classList.remove("show");
+
+document.getElementById("message").style.display="block";
+
+/* 🎵 music */
+const music=document.getElementById("bgmusic");
+music.volume=0.4;
+music.play();
+
+/* ✍️ typing */
+if(i===0) typeWriter();
+
+},1200);
+
+}else{
+alert("Wrong password ❌");
+}
+}
+
+</script>
+
+</body>
+</html>
